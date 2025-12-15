@@ -3,7 +3,7 @@
 This is a MERN stack video game review application with real-time social features for SI 679 Final Project!
 
 ## Deployment Info
-* **Deployment URL:** https://<YOUR_IP>.nip.io
+* **Deployment URL:** https://34.28.118.41.nip.io
 
 ## Login Credentials (For Testing)
 * **Username:** demo_user
