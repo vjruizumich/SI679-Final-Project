@@ -15,7 +15,8 @@ PORT=6790
 MONGO_URI='mongodb://127.0.0.1:27017'
 MONGO_DBNAME='gameboxd'
 RAWG_API_KEY='566f2ac0d17347d0a9e5914114a5b6f4'
-# Add your JWT Keys here (RSA256)
+
+## Add your JWT Keys here (RSA256)
 JWT_PRIVATE_KEY="..."
 JWT_PUBLIC_KEY="..."
 
@@ -26,10 +27,7 @@ JWT_PUBLIC_KEY="..."
 * MongoDB (v6+)
 
 ### Installation
-Clone the repository:
-- ```bash
-git clone <REPO_URL>
-cd gameboxd
+Clone the repo
 
 Requires .env files in server/
 
@@ -53,7 +51,7 @@ npm start
 ### Basic Criteria
 
 - Authentication
-- User-specific functionality (Users caan create accounts, log reviews, and only edit/delete data they own)
+- User-specific functionality (Users can create accounts, log reviews, and only edit/delete data they own)
 - Protected routes (JWTS)
 - Error handing
 - Thoughtful testing coverage 

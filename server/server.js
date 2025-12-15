@@ -2,6 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import http from 'http';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 import { userRouter } from './routes/userRoutes.js';
 import { gameRouter } from './routes/gameRoutes.js';
@@ -10,6 +12,9 @@ import { socket } from './socket/clientUpdate.js';
 import { reviewService } from './services/reviewService.js';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const server = http.createServer(app);
@@ -30,6 +35,13 @@ app.use((err, req, res, next) => {
     error: 'Internal Server Error', 
     message: err.message 
   });
+});
+
+const clientBuildPath = path.join(__dirname, 'client/build');
+app.use(express.static(clientBuildPath));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(clientBuildPath, 'index.html'));
 });
 
 server.listen(port, () => {
